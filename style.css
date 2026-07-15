@@ -1,0 +1,207 @@
+/* إعدادات الخط والتصميم العام */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* شريط التحكم العلوي */
+.controls {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 900px;
+}
+
+.btn {
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.btn-print { background-color: #007bff; }
+.btn-print:hover { background-color: #0056b3; }
+
+.btn-pdf { background-color: #28a745; }
+.btn-pdf:hover { background-color: #218838; }
+
+.btn-image { background-color: #17a2b8; }
+.btn-image:hover { background-color: #138496; }
+
+.btn-danger { background-color: #dc3545; }
+.btn-danger:hover { background-color: #bd2130; }
+
+/* حاوية ورقة الـ A4 للتصفح */
+.a4-page-container {
+    padding: 10px;
+    background: #e2e8f0;
+    border-radius: 8px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+.a4-page {
+    width: 210mm;
+    height: 297mm;
+    background-color: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    box-sizing: border-box;
+    padding: 15px 12px; /* هوامش الصفحة */
+    display: flex;
+    flex-direction: column;
+    gap: 12mm; /* المسافة بين الهويات */
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+}
+
+/* صف الهوية (يحتوي على الوجه والظهر) */
+.id-row {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 10mm; /* المسافة بين الوجه والظهر */
+}
+
+/* قالب الهوية الفردي بمقاس قياسي (85x54 ملم) */
+.card-slot {
+    width: 85mm;
+    height: 54mm;
+    border: 1px dashed #ccc;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fafafa;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.card-slot:hover {
+    background-color: #f1f3f5;
+}
+
+/* إخفاء مدخل الملفات الفعلي */
+.card-slot input[type="file"] {
+    display: none;
+}
+
+/* النص الإرشادي داخل المربع */
+.slot-placeholder {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.slot-placeholder span {
+    font-size: 18px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* عرض الصورة المرفوعة داخل الهوية */
+.preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill; /* يملأ الهوية بالكامل لضمان دقة المقاس */
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+}
+
+/* زر حذف الصورة الفردي */
+.delete-img-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(220, 53, 69, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+    cursor: pointer;
+    display: none;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-slot:hover .delete-img-btn {
+    display: flex;
+}
+
+/* ===================================================
+   تنسيق الاستبعاد المؤقت أثناء التصدير والطباعة 
+   =================================================== */
+.exporting .card-slot {
+    border: none !important;
+    background-color: transparent !important;
+}
+
+.exporting .slot-placeholder,
+.exporting .delete-img-btn {
+    display: none !important;
+}
+
+/* ===================================================
+   تنسيقات الطباعة (تُطبق تلقائياً عند الضغط على زر طباعة)
+   =================================================== */
+@media print {
+    body {
+        background-color: white;
+        margin: 0;
+        padding: 0;
+    }
+
+    .controls, .a4-page-container {
+        box-shadow: none;
+        padding: 0;
+        background: none;
+    }
+
+    .controls {
+        display: none !important; /* إخفاء أزرار التحكم تماماً */
+    }
+
+    .a4-page {
+        box-shadow: none;
+        margin: 0;
+        padding: 15px 12px;
+        width: 210mm;
+        height: 297mm;
+        page-break-after: avoid;
+    }
+
+    .card-slot {
+        border: none !important; 
+        background-color: transparent !important;
+    }
+
+    .slot-placeholder {
+        display: none !important;
+    }
+
+    .delete-img-btn {
+        display: none !important;
+    }
+}

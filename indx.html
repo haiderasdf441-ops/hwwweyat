@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظم طباعة وتنزيل الهويات - A4</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <div class="controls">
+        <button class="btn btn-print" onclick="window.print()">🖨️ طباعة الورقة (A4)</button>
+        <button class="btn btn-pdf" onclick="downloadPDF()">📄 تنزيل كملف PDF</button>
+        <button class="btn btn-image" onclick="downloadImage()">🖼️ تنزيل كصورة PNG</button>
+        <button class="btn btn-danger" onclick="clearAll()">🧹 تفريغ الكل</button>
+    </div>
+
+    <div class="a4-page-container">
+        <div class="a4-page" id="printable-area">
+            
+            <div class="id-row">
+                <div class="card-slot" onclick="triggerUpload(this)">
+                    <div class="slot-placeholder"><span>🪪</span>الوجه (يسار) - 1</div>
+                    <input type="file" accept="image/*" onchange="previewImage(event, this)">
+                    <img class="preview-img" alt="الوجه">
+                    <button class="delete-img-btn" onclick="deleteImage(event, this)">×</button>
+                </div>
+                <div class="card-slot" onclick="triggerUpload(this)">
+                    <div class="slot-placeholder"><span>💳</span>الظهر (يمين) - 1</div>
+                    <input type="file" accept="image/*" onchange="previewImage(event, this)">
+                    <img class="preview-img" alt="الظهر">
+                    <button class="delete-img-btn" onclick="deleteImage(event, this)">×</button>
+                </div>
+            </div>
+
+            <div class="id-row">
+                <div class="card-slot" onclick="triggerUpload(this)">
+                    <div class="slot-placeholder"><span>🪪</span>الوجه (يسار) - 2</div>
+                    <input type="file" accept="image/*" onchange="previewImage(event, this)">
+                    <img class="preview-img" alt="الوجه">
+                    <button class="delete-img-btn" onclick="deleteImage(event, this)">×</button>
+                </div>
+                <div class="card-slot" onclick="triggerUpload(this)">
+                    <div class="slot-placeholder"><span>💳</span>الظهر (يمين) - 2</div>
+                    <input type="file" accept="image/*" onchange="previewImage(event, this)">
+                    <img class="preview-img" alt="الظهر">
+                    <button class="delete-img-btn" onclick="deleteImage(event, this)">×</button>
+                </div>
+            </div>
+
+            <div class="id-row">
+                <div class="card-slot" onclick="triggerUpload(this)">
+                    <div class="slot-placeholder"><span>🪪</span>الوجه (يسار) - 3</div>
+                    <input type="file" accept="image/*" onchange="previewImage(event, this)">
+                    <img class="preview-img" alt="الوجه">
+                    <button class="delete-img-btn" onclick="deleteImage(event, this)">×</button>
+                </div>
+                <div class="card-slot" onclick="triggerUpload(this)">
+                    <div class="slot-placeholder"><span>💳</span>الظهر (يمين) - 3</div>
+                    <input type="file" accept="image/*" onchange="previewImage(event, this)">
+                    <img class="preview-img" alt="الظهر">
+                    <button class="delete-img-btn" onclick="deleteImage(event, this)">×</button>
+                </div>
+            </div>
+
+            <div class="id-row">
+                <div class="card-slot" onclick="triggerUpload(this)">
+                    <div class="slot-placeholder"><span>🪪</span>الوجه (يسار) - 4</div>
+                    <input type="file" accept="image/*" onchange="previewImage(event, this)">
+                    <img class="preview-img" alt="الوجه">
+                    <button class="delete-img-btn" onclick="deleteImage(event, this)">×</button>
+                </div>
+                <div class="card-slot" onclick="triggerUpload(this)">
+                    <div class="slot-placeholder"><span>💳</span>الظهر (يمين) - 4</div>
+                    <input type="file" accept="image/*" onchange="previewImage(event, this)">
+                    <img class="preview-img" alt="الظهر">
+                    <button class="delete-img-btn" onclick="deleteImage(event, this)">×</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
